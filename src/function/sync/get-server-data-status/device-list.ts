@@ -67,7 +67,8 @@ export async function getDeviceList ({ transaction, familyEntry }: {
       pk: item.publicKey ? item.publicKey.toString('base64') : undefined,
       pType: item.platformType || undefined,
       pLevel: item.platformLevel,
-      exFlags: item.experimentalFlags
+      exFlags: item.experimentalFlags,
+      launcher: item.launcher
     }))
   }
 }

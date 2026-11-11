@@ -120,6 +120,7 @@ export interface ServerDeviceData {
   pType?: string
   pLevel: number
   exFlags: number // @tag:device-flags
+  launcher: string // @tag:child-homescreen
 }
 
 export interface ServerUpdatedCategoryBaseData {
@@ -300,6 +301,7 @@ export interface ServerAppRule {
   packageName: string
   days: number
   limitMinutes: number
+  hidden: boolean // @tag:app-hidden
   usedDay: number
   usedMs: number
 }

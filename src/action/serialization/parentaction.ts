@@ -71,6 +71,7 @@ import { AnswerChildRequestAction, SerializedAnswerChildRequestAction } from '..
 import { SerializedSetAppAllowanceAction, SetAppAllowanceAction } from '../setappallowance'
 import { SerializedSetAppRuleAction, SetAppRuleAction } from '../setapprule'
 import { SerializedUpdateDeviceExperimentalFlagsAction, UpdateDeviceExperimentalFlagsAction } from '../updatedeviceexperimentalflags'
+import { SerializedUpdateDeviceLauncherAction, UpdateDeviceLauncherAction } from '../updatedevicelauncher'
 import { SerializedUpdateUserLimitLoginCategory, UpdateUserLimitLoginCategory } from '../updateuserlimitlogincategory'
 import { SerializedUpdateUserLimitLoginPreBlockDuration, UpdateUserLimitLoginPreBlockDuration } from '../updateuserlimitloginpreblockduration'
 
@@ -129,6 +130,7 @@ export type SerializedParentAction =
   SerializedSetAppAllowanceAction |
   SerializedSetAppRuleAction |
   SerializedUpdateDeviceExperimentalFlagsAction |
+  SerializedUpdateDeviceLauncherAction |
   SerializedUpdateUserLimitLoginCategory |
   SerializedUpdateUserLimitLoginPreBlockDuration
 
@@ -241,6 +243,8 @@ export const parseParentAction = (action: SerializedParentAction): ParentAction 
     return SetAppRuleAction.parse(action)
   } else if (action.type === 'UPDATE_DEVICE_EXPERIMENTAL_FLAGS') {
     return UpdateDeviceExperimentalFlagsAction.parse(action)
+  } else if (action.type === 'UPDATE_DEVICE_LAUNCHER') {
+    return UpdateDeviceLauncherAction.parse(action)
   } else if (action.type === 'UPDATE_USER_LIMIT_LOGIN_CATEGORY') {
     return UpdateUserLimitLoginCategory.parse(action)
   } else if (action.type === 'UPDATE_USER_LIMIT_LOGIN_PRE_BLOCK_DURATION') {

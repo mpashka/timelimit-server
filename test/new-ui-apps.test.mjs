@@ -20,3 +20,20 @@ test('a grant by parent code lasts at most 48 hours after the step it was entere
   assert.throws(() => parseAppLogicAction({ ...grant, grant: 'category', until: step * 30000 + 60000 }))
   assert.throws(() => parseParentAction({ type: 'SET_APP_RULE', userId: 'chi001', packageName: 'a', days: 128, limitMinutes: -1 }))
 })
+
+// @tag:app-hidden
+test('SET_APP_RULE carries hidden, and a rule without it is not hidden', () => {
+  const rule = { type: 'SET_APP_RULE', userId: 'chi001', packageName: 'a', days: 127, limitMinutes: -1 }
+
+  assert.equal(parseParentAction({ ...rule, hidden: true }).hidden, true)
+  assert.equal(parseParentAction(rule).hidden, false)
+})
+
+// @tag:child-homescreen
+test('UPDATE_DEVICE_LAUNCHER takes an empty package and refuses one longer than 256 chars', () => {
+  const action = { type: 'UPDATE_DEVICE_LAUNCHER', deviceId: 'dev001' }
+
+  assert.equal(parseParentAction({ ...action, packageName: '' }).packageName, '')
+  assert.doesNotThrow(() => parseParentAction({ ...action, packageName: 'app.lawnchair' }))
+  assert.throws(() => parseParentAction({ ...action, packageName: 'a'.repeat(257) }))
+})

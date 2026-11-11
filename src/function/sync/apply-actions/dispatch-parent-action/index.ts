@@ -71,6 +71,7 @@ import {
   SetAppAllowanceAction,
   SetAppRuleAction,
   UpdateDeviceExperimentalFlagsAction,
+  UpdateDeviceLauncherAction,
   UpdateUserLimitLoginCategory,
   UpdateUserLimitLoginPreBlockDuration
 } from '../../../../action'
@@ -132,6 +133,7 @@ import { dispatchAnswerChildRequest } from './answerchildrequest'
 import { dispatchSetAppAllowance } from './setappallowance'
 import { dispatchSetAppRule } from './setapprule'
 import { dispatchUpdateDeviceExperimentalFlags } from './updatedeviceexperimentalflags'
+import { dispatchUpdateDeviceLauncher } from './updatedevicelauncher'
 import { dispatchUpdateUserLimitLoginCategoryAction } from './updateuserlimitlogincategory'
 import { dispatchUpdateUserLimitPreBlockDuration } from './updateuserlimitloginpreblockduration'
 
@@ -253,6 +255,8 @@ export const dispatchParentAction = async ({
       return dispatchSetAppRule({ action, cache })
     } else if (action instanceof UpdateDeviceExperimentalFlagsAction) {
       return dispatchUpdateDeviceExperimentalFlags({ action, cache })
+    } else if (action instanceof UpdateDeviceLauncherAction) {
+      return dispatchUpdateDeviceLauncher({ action, cache })
     } else if (action instanceof UpdateUserLimitLoginCategory) {
       return dispatchUpdateUserLimitLoginCategoryAction({ action, cache, parentUserId })
     } else if (action instanceof DeleteChildTaskAction) {

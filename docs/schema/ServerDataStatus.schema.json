@@ -233,6 +233,9 @@
         },
         "exFlags": {
           "type": "number"
+        },
+        "launcher": {
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -258,6 +261,7 @@
         "hadManipulation",
         "hadManipulationFlags",
         "isUserKeptSignedIn",
+        "launcher",
         "mFlags",
         "model",
         "name",
@@ -1053,6 +1057,9 @@
         "limitMinutes": {
           "type": "number"
         },
+        "hidden": {
+          "type": "boolean"
+        },
         "usedDay": {
           "type": "number"
         },
@@ -1063,6 +1070,7 @@
       "additionalProperties": false,
       "required": [
         "days",
+        "hidden",
         "limitMinutes",
         "packageName",
         "usedDay",

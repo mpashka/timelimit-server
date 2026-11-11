@@ -69,5 +69,6 @@ export const prepareDeviceEntry = ({ familyId, userId, deviceAuthToken, deviceId
   nextKeyReplySequenceNumber: '1',
   platformType: null,
   platformLevel: 0,
-  experimentalFlags: 0
+  experimentalFlags: 0,
+  launcher: ''
 })

@@ -294,6 +294,8 @@
 
 * [SerializedUpdateDeviceExperimentalFlagsAction](./serializedparentaction-definitions-serializedupdatedeviceexperimentalflagsaction.md) – `https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceExperimentalFlagsAction`
 
+* [SerializedUpdateDeviceLauncherAction](./serializedparentaction-definitions-serializedupdatedevicelauncheraction.md) – `https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction`
+
 * [SerializedUpdateDeviceNameAction](./serializedparentaction-definitions-serializedupdatedevicenameaction.md) – `https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceNameAction`
 
 * [SerializedUpdateDeviceStatusAction](./serializedapplogicaction-definitions-serializedupdatedevicestatusaction.md) – `https://timelimit.io/SerializedAppLogicAction#/definitions/SerializedUpdateDeviceStatusAction`

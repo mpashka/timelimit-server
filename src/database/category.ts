@@ -23,10 +23,11 @@ import { SequelizeAttributes } from './types'
 export const allowedTimeWarningFlags = 1 | 2 | 4 | 8 | 16
 
 export const categoryFlags = {
-  hasBlockedNetworkList: 1
+  hasBlockedNetworkList: 1,
+  hidden: 2 // @tag:app-hidden
 }
 
-export const maxCategoryFlags = categoryFlags.hasBlockedNetworkList
+export const maxCategoryFlags = categoryFlags.hasBlockedNetworkList | categoryFlags.hidden
 
 export interface CategoryAttributesVersion1 {
   familyId: string

@@ -53,6 +53,7 @@ https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData
 | [pType](#ptype)                                 | `string`  | Optional | cannot be null | [AddDeviceResponse](adddeviceresponse-definitions-serverdevicedata-properties-ptype.md "https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData/properties/pType")                                 |
 | [pLevel](#plevel)                               | `number`  | Required | cannot be null | [AddDeviceResponse](adddeviceresponse-definitions-serverdevicedata-properties-plevel.md "https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData/properties/pLevel")                               |
 | [exFlags](#exflags)                             | `number`  | Required | cannot be null | [AddDeviceResponse](adddeviceresponse-definitions-serverdevicedata-properties-exflags.md "https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData/properties/exFlags")                             |
+| [launcher](#launcher)                           | `string`  | Required | cannot be null | [AddDeviceResponse](adddeviceresponse-definitions-serverdevicedata-properties-launcher.md "https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData/properties/launcher")                           |
 
 ## deviceId
 
@@ -775,3 +776,21 @@ https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData
 ### exFlags Type
 
 `number`
+
+## launcher
+
+
+
+`launcher`
+
+* is required
+
+* Type: `string`
+
+* cannot be null
+
+* defined in: [AddDeviceResponse](adddeviceresponse-definitions-serverdevicedata-properties-launcher.md "https://timelimit.io/AddDeviceResponse#/definitions/ServerDeviceData/properties/launcher")
+
+### launcher Type
+
+`string`

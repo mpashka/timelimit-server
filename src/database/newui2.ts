@@ -26,6 +26,7 @@ export interface AppRuleAttributes {
   packageName: string
   days: number
   limitMinutes: number
+  hidden: boolean // @tag:app-hidden
 }
 
 export type AppRuleModel = Sequelize.Model<AppRuleAttributes> & AppRuleAttributes
@@ -38,7 +39,8 @@ export const createAppRuleModel = (sequelize: Sequelize.Sequelize): AppRuleModel
   userId: { ...idWithinFamilyColumn, primaryKey: true },
   packageName: { ...packageNameColumn, primaryKey: true },
   days: { type: Sequelize.INTEGER, allowNull: false },
-  limitMinutes: { type: Sequelize.INTEGER, allowNull: false }
+  limitMinutes: { type: Sequelize.INTEGER, allowNull: false },
+  hidden: { type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false }
 } satisfies SequelizeAttributes<AppRuleAttributes>) as AppRuleModelStatic
 
 // @tag:app-usage

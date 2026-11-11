@@ -16,13 +16,14 @@ https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAct
 
 # SerializedSetAppRuleAction Properties
 
-| Property                      | Type     | Required | Nullable       | Defined by                                                                                                                                                                                                                       |
-| :---------------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [type](#type)                 | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/type")                 |
-| [userId](#userid)             | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-userid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/userId")             |
-| [packageName](#packagename)   | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-packagename.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/packageName")   |
-| [days](#days)                 | `number` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-days.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/days")                 |
-| [limitMinutes](#limitminutes) | `number` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-limitminutes.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/limitMinutes") |
+| Property                      | Type      | Required | Nullable       | Defined by                                                                                                                                                                                                                       |
+| :---------------------------- | :-------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [type](#type)                 | `string`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/type")                 |
+| [userId](#userid)             | `string`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-userid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/userId")             |
+| [packageName](#packagename)   | `string`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-packagename.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/packageName")   |
+| [days](#days)                 | `number`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-days.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/days")                 |
+| [limitMinutes](#limitminutes) | `number`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-limitminutes.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/limitMinutes") |
+| [hidden](#hidden)             | `boolean` | Optional | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-hidden.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/hidden")             |
 
 ## type
 
@@ -121,3 +122,21 @@ https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAct
 ### limitMinutes Type
 
 `number`
+
+## hidden
+
+
+
+`hidden`
+
+* is optional
+
+* Type: `boolean`
+
+* cannot be null
+
+* defined in: [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-hidden.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/hidden")
+
+### hidden Type
+
+`boolean`

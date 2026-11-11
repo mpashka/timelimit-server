@@ -135,12 +135,17 @@ export interface DeviceAttributesVersion16 {
   experimentalFlags: number
 }
 
+// @tag:child-homescreen
+export interface DeviceAttributesVersion17 {
+  launcher: string
+}
+
 export type DeviceAttributes = DeviceAttributesVersion1 & DeviceAttributesVersion2 &
   DeviceAttributesVersion3 & DeviceAttributesVersion4 & DeviceAttributesVersion5 &
   DeviceAttributesVersion6 & DeviceAttributesVersion7 & DeviceAttributesVersion8 &
   DeviceAttributesVersion9 & DeviceAttributesVersion10 & DeviceAttributesVersion11 &
   DeviceAttributesVersion12 & DeviceAttributesVersion13 & DeviceAttributesVersion14 &
-  DeviceAttributesVersion15 & DeviceAttributesVersion16
+  DeviceAttributesVersion15 & DeviceAttributesVersion16 & DeviceAttributesVersion17
 
 export type DeviceModel = Sequelize.Model<DeviceAttributes> & DeviceAttributes
 export type DeviceModelStatic = typeof Sequelize.Model & {
@@ -356,6 +361,14 @@ export const attributesVersion16: SequelizeAttributes<DeviceAttributesVersion16>
   }
 }
 
+export const attributesVersion17: SequelizeAttributes<DeviceAttributesVersion17> = {
+  launcher: {
+    type: Sequelize.STRING(256),
+    allowNull: false,
+    defaultValue: ''
+  }
+}
+
 export const attributes: SequelizeAttributes<DeviceAttributes> = {
   ...attributesVersion1,
   ...attributesVersion2,
@@ -372,7 +385,8 @@ export const attributes: SequelizeAttributes<DeviceAttributes> = {
   ...attributesVersion13,
   ...attributesVersion14,
   ...attributesVersion15,
-  ...attributesVersion16
+  ...attributesVersion16,
+  ...attributesVersion17
 }
 
 export const createDeviceModel = (sequelize: Sequelize.Sequelize): DeviceModelStatic => sequelize.define('Device', attributes) as DeviceModelStatic

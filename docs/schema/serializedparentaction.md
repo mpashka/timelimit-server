@@ -124,6 +124,8 @@ any of
 
 * [SerializedUpdateDeviceExperimentalFlagsAction](serializedparentaction-definitions-serializedupdatedeviceexperimentalflagsaction.md "check type definition")
 
+* [SerializedUpdateDeviceLauncherAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction.md "check type definition")
+
 * [SerializedUpdateUserLimitLoginCategory](serializedparentaction-definitions-serializedupdateuserlimitlogincategory.md "check type definition")
 
 * [SerializedUpdateUserLimitLoginPreBlockDuration](serializedparentaction-definitions-serializedupdateuserlimitloginpreblockduration.md "check type definition")
@@ -5159,13 +5161,14 @@ Reference this group by using
 {"$ref":"https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction"}
 ```
 
-| Property                      | Type     | Required | Nullable       | Defined by                                                                                                                                                                                                                       |
-| :---------------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [type](#type-52)              | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/type")                 |
-| [userId](#userid-10)          | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-userid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/userId")             |
-| [packageName](#packagename-1) | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-packagename.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/packageName")   |
-| [days](#days-2)               | `number` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-days.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/days")                 |
-| [limitMinutes](#limitminutes) | `number` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-limitminutes.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/limitMinutes") |
+| Property                      | Type      | Required | Nullable       | Defined by                                                                                                                                                                                                                       |
+| :---------------------------- | :-------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [type](#type-52)              | `string`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/type")                 |
+| [userId](#userid-10)          | `string`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-userid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/userId")             |
+| [packageName](#packagename-1) | `string`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-packagename.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/packageName")   |
+| [days](#days-2)               | `number`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-days.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/days")                 |
+| [limitMinutes](#limitminutes) | `number`  | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-limitminutes.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/limitMinutes") |
+| [hidden](#hidden)             | `boolean` | Optional | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-hidden.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/hidden")             |
 
 ### type
 
@@ -5265,6 +5268,24 @@ Reference this group by using
 
 `number`
 
+### hidden
+
+
+
+`hidden`
+
+* is optional
+
+* Type: `boolean`
+
+* cannot be null
+
+* defined in: [SerializedParentAction](serializedparentaction-definitions-serializedsetappruleaction-properties-hidden.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedSetAppRuleAction/properties/hidden")
+
+#### hidden Type
+
+`boolean`
+
 ## Definitions group SerializedUpdateDeviceExperimentalFlagsAction
 
 Reference this group by using
@@ -5360,6 +5381,82 @@ Reference this group by using
 
 `number`
 
+## Definitions group SerializedUpdateDeviceLauncherAction
+
+Reference this group by using
+
+```json
+{"$ref":"https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction"}
+```
+
+| Property                      | Type     | Required | Nullable       | Defined by                                                                                                                                                                                                                                         |
+| :---------------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [type](#type-54)              | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction/properties/type")               |
+| [deviceId](#deviceid-11)      | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction-properties-deviceid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction/properties/deviceId")       |
+| [packageName](#packagename-2) | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction-properties-packagename.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction/properties/packageName") |
+
+### type
+
+
+
+`type`
+
+* is required
+
+* Type: `string`
+
+* cannot be null
+
+* defined in: [SerializedParentAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction/properties/type")
+
+#### type Type
+
+`string`
+
+#### type Constraints
+
+**enum**: the value of this property must be equal to one of the following values:
+
+| Value                      | Explanation |
+| :------------------------- | :---------- |
+| `"UPDATE_DEVICE_LAUNCHER"` |             |
+
+### deviceId
+
+
+
+`deviceId`
+
+* is required
+
+* Type: `string`
+
+* cannot be null
+
+* defined in: [SerializedParentAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction-properties-deviceid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction/properties/deviceId")
+
+#### deviceId Type
+
+`string`
+
+### packageName
+
+
+
+`packageName`
+
+* is required
+
+* Type: `string`
+
+* cannot be null
+
+* defined in: [SerializedParentAction](serializedparentaction-definitions-serializedupdatedevicelauncheraction-properties-packagename.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateDeviceLauncherAction/properties/packageName")
+
+#### packageName Type
+
+`string`
+
 ## Definitions group SerializedUpdateUserLimitLoginCategory
 
 Reference this group by using
@@ -5370,7 +5467,7 @@ Reference this group by using
 
 | Property                     | Type     | Required | Nullable       | Defined by                                                                                                                                                                                                                                           |
 | :--------------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [type](#type-54)             | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitlogincategory-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginCategory/properties/type")             |
+| [type](#type-55)             | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitlogincategory-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginCategory/properties/type")             |
 | [userId](#userid-11)         | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitlogincategory-properties-userid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginCategory/properties/userId")         |
 | [categoryId](#categoryid-20) | `string` | Optional | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitlogincategory-properties-categoryid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginCategory/properties/categoryId") |
 
@@ -5446,7 +5543,7 @@ Reference this group by using
 
 | Property                              | Type     | Required | Nullable       | Defined by                                                                                                                                                                                                                                                                       |
 | :------------------------------------ | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [type](#type-55)                      | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitloginpreblockduration-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginPreBlockDuration/properties/type")                         |
+| [type](#type-56)                      | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitloginpreblockduration-properties-type.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginPreBlockDuration/properties/type")                         |
 | [userId](#userid-12)                  | `string` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitloginpreblockduration-properties-userid.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginPreBlockDuration/properties/userId")                     |
 | [preBlockDuration](#preblockduration) | `number` | Required | cannot be null | [SerializedParentAction](serializedparentaction-definitions-serializedupdateuserlimitloginpreblockduration-properties-preblockduration.md "https://timelimit.io/SerializedParentAction#/definitions/SerializedUpdateUserLimitLoginPreBlockDuration/properties/preBlockDuration") |
 

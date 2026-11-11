@@ -1607,6 +1607,9 @@ const definitions = {
       },
       "limitMinutes": {
         "type": "number"
+      },
+      "hidden": {
+        "type": "boolean"
       }
     },
     "additionalProperties": false,
@@ -1643,6 +1646,29 @@ const definitions = {
       "mask",
       "type",
       "value"
+    ]
+  },
+  "SerializedUpdateDeviceLauncherAction": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "UPDATE_DEVICE_LAUNCHER"
+        ]
+      },
+      "deviceId": {
+        "type": "string"
+      },
+      "packageName": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "deviceId",
+      "packageName",
+      "type"
     ]
   },
   "SerializedUpdateUserLimitLoginCategory": {
@@ -2644,6 +2670,9 @@ const definitions = {
       },
       "exFlags": {
         "type": "number"
+      },
+      "launcher": {
+        "type": "string"
       }
     },
     "additionalProperties": false,
@@ -2669,6 +2698,7 @@ const definitions = {
       "hadManipulation",
       "hadManipulationFlags",
       "isUserKeptSignedIn",
+      "launcher",
       "mFlags",
       "model",
       "name",
@@ -3377,6 +3407,9 @@ const definitions = {
       "limitMinutes": {
         "type": "number"
       },
+      "hidden": {
+        "type": "boolean"
+      },
       "usedDay": {
         "type": "number"
       },
@@ -3387,6 +3420,7 @@ const definitions = {
     "additionalProperties": false,
     "required": [
       "days",
+      "hidden",
       "limitMinutes",
       "packageName",
       "usedDay",
@@ -4073,6 +4107,9 @@ export const isSerializedParentAction: (value: unknown) => value is SerializedPa
     },
     {
       "$ref": "#/definitions/SerializedUpdateDeviceExperimentalFlagsAction"
+    },
+    {
+      "$ref": "#/definitions/SerializedUpdateDeviceLauncherAction"
     },
     {
       "$ref": "#/definitions/SerializedUpdateUserLimitLoginCategory"

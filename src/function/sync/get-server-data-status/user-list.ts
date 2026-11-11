@@ -136,7 +136,7 @@ export async function getUserList ({ transaction, familyEntry, viewerParentUserI
     const usedDay = usage.reduce((max, item) => Math.max(max, item.day), 0)
     const usedMs = usage.filter((item) => item.day === usedDay).reduce((sum, item) => sum + parseInt(item.ms, 10), 0)
 
-    rules.set(row.userId, [...(rules.get(row.userId) ?? []), { packageName: row.packageName, days: row.days, limitMinutes: row.limitMinutes, usedDay, usedMs }])
+    rules.set(row.userId, [...(rules.get(row.userId) ?? []), { packageName: row.packageName, days: row.days, limitMinutes: row.limitMinutes, hidden: row.hidden, usedDay, usedMs }])
   }
 
   // @tag:new-app

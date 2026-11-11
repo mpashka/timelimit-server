@@ -27,16 +27,17 @@ export async function dispatchSetAppRule ({ action, cache }: { action: SetAppRul
 
   const where = { familyId: cache.familyId, userId: action.userId, packageName: action.packageName }
   const existing = await database.appRule.findOne({ where, transaction })
-  const isNoRule = action.days === 127 && action.limitMinutes === -1
+  const isNoRule = action.days === 127 && action.limitMinutes === -1 && !action.hidden
 
   if (isNoRule) {
     if (existing) await existing.destroy({ transaction })
   } else if (existing) {
     existing.days = action.days
     existing.limitMinutes = action.limitMinutes
+    existing.hidden = action.hidden
     await existing.save({ transaction })
   } else {
-    await database.appRule.create({ ...where, days: action.days, limitMinutes: action.limitMinutes }, { transaction })
+    await database.appRule.create({ ...where, days: action.days, limitMinutes: action.limitMinutes, hidden: action.hidden }, { transaction })
   }
 
   cache.invalidiateUserList = true

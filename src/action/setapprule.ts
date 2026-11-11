@@ -26,8 +26,9 @@ export class SetAppRuleAction extends ParentAction {
   readonly packageName: string
   readonly days: number
   readonly limitMinutes: number
+  readonly hidden: boolean // @tag:app-hidden
 
-  constructor ({ userId, packageName, days, limitMinutes }: Omit<SerializedSetAppRuleAction, 'type'>) {
+  constructor ({ userId, packageName, days, limitMinutes, hidden }: Omit<SerializedSetAppRuleAction, 'type'>) {
     super()
 
     assertIdWithinFamily({ actionType, field: 'userId', value: userId })
@@ -42,10 +43,11 @@ export class SetAppRuleAction extends ParentAction {
     this.packageName = packageName
     this.days = days
     this.limitMinutes = limitMinutes
+    this.hidden = hidden ?? false
   }
 
-  static parse = ({ userId, packageName, days, limitMinutes }: SerializedSetAppRuleAction) => (
-    new SetAppRuleAction({ userId, packageName, days, limitMinutes })
+  static parse = ({ userId, packageName, days, limitMinutes, hidden }: SerializedSetAppRuleAction) => (
+    new SetAppRuleAction({ userId, packageName, days, limitMinutes, hidden })
   )
 }
 
@@ -55,4 +57,5 @@ export interface SerializedSetAppRuleAction {
   packageName: string
   days: number
   limitMinutes: number
+  hidden?: boolean
 }

@@ -163,6 +163,9 @@
       "$ref": "#/definitions/SerializedUpdateDeviceExperimentalFlagsAction"
     },
     {
+      "$ref": "#/definitions/SerializedUpdateDeviceLauncherAction"
+    },
+    {
       "$ref": "#/definitions/SerializedUpdateUserLimitLoginCategory"
     },
     {
@@ -1673,6 +1676,9 @@
         },
         "limitMinutes": {
           "type": "number"
+        },
+        "hidden": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -1712,6 +1718,30 @@
         "value"
       ],
       "title": "SerializedUpdateDeviceExperimentalFlagsAction"
+    },
+    "SerializedUpdateDeviceLauncherAction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "UPDATE_DEVICE_LAUNCHER"
+          ]
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "packageName": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "deviceId",
+        "packageName",
+        "type"
+      ],
+      "title": "SerializedUpdateDeviceLauncherAction"
     },
     "SerializedUpdateUserLimitLoginCategory": {
       "type": "object",
