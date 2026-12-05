@@ -38,6 +38,8 @@
 
 * [GetLaunchableAppsRequest](./getlaunchableappsrequest.md) – `https://timelimit.io/GetLaunchableAppsRequest`
 
+* [GetSettingsApplyStatusRequest](./getsettingsapplystatusrequest.md) – `https://timelimit.io/GetSettingsApplyStatusRequest`
+
 * [IdentityTokenPayload](./identitytokenpayload.md) – `https://timelimit.io/IdentityTokenPayload`
 
 * [InviteParentRequest](./inviteparentrequest.md) – `https://timelimit.io/InviteParentRequest`

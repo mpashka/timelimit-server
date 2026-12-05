@@ -37,6 +37,9 @@ import {
 import { recoverParentPassword } from '../function/parent/recover-parent-password'
 import { signInIntoFamily } from '../function/parent/sign-in-into-family'
 import { resolveSubject } from '../function/sync/subject'
+import { getDeviceStates } from '../function/device-state'
+import { settingsApplyStatus } from '../function/parent/settings-apply-status'
+import { isIdWithinFamily } from '../util/token'
 import { validateU2fIntegrity, U2fValidationError } from '../function/u2f'
 import { createIdentityToken, MissingSignSecretException } from '../util/identity-token'
 import { canSendMail, sendInvitationMail } from '../util/mail'
@@ -52,7 +55,8 @@ import {
   isSetAdultRoleRequest, isSetChildMailRequest, isRemoveAdultRequest, isLeaveFamilyRequest, isDeleteFamilyRequest,
   isMailAuthTokenRequestBody, isRecoverParentPasswordRequest,
   isRemoveDeviceRequest, isSignIntoFamilyRequest, isRequestIdentityTokenRequest,
-  isDeleteAccountPayload, isGetAppIconsRequest, isGetAppUsageRequest, isGetLaunchableAppsRequest
+  isDeleteAccountPayload, isGetAppIconsRequest, isGetAppUsageRequest, isGetLaunchableAppsRequest,
+  isGetSettingsApplyStatusRequest
 } from './validator'
 
 const maxAppIconsPerRequest = 500
@@ -226,7 +230,7 @@ export const createParentRouter = ({
         throw new Unauthorized()
       }
 
-      return { familyId, parentEntry }
+      return { familyId, parentEntry, subject }
     }
 
     if (secondPasswordHash === 'device') {
@@ -304,7 +308,7 @@ export const createParentRouter = ({
         throw new Unauthorized()
       }
 
-      return { familyId, parentEntry }
+      return { familyId, parentEntry, subject }
     }
   }
 
@@ -784,6 +788,58 @@ export const createParentRouter = ({
       })
 
       res.json({ items })
+    } catch (ex) {
+      next(ex)
+    }
+  })
+
+  // @tag:settings-apply
+  router.post('/get-settings-apply-status', json(), async (req, res, next) => {
+    try {
+      const body = req.body
+
+      if (!isGetSettingsApplyStatusRequest(body) || !isIdWithinFamily(body.settingsStamp)) {
+        throw new BadRequest()
+      }
+
+      const status = await database.transaction(async (transaction) => {
+        const { familyId, subject } = await assertAuthValidAndReturnDetails({
+          authToken: body.deviceAuthToken,
+          parentId: body.parentUserId,
+          secondPasswordHash: body.parentPasswordSecondHash,
+          transaction,
+          requiredRole: 'member'
+        })
+
+        // a parent session has no Devices row, so it can not have sent a PING
+        if (subject.kind !== 'device') throw new BadRequest('settings apply status needs a device token')
+
+        const devices = await transaction.legacy.database.device.findAll({
+          where: { familyId, currentUserId: body.userId },
+          attributes: ['deviceId', 'name', 'lastConnectivity'],
+          transaction: transaction.legacy.transaction
+        })
+
+        const pings = await transaction.legacy.database.ping.findAll({
+          where: {
+            familyId,
+            token: body.settingsStamp,
+            [Sequelize.Op.or]: [{ receiverDeviceId: subject.subjectId }, { senderDeviceId: subject.subjectId }]
+          },
+          attributes: ['receiverDeviceId', 'senderDeviceId', 'type', 'token'],
+          transaction: transaction.legacy.transaction
+        })
+
+        return settingsApplyStatus({
+          senderDeviceId: subject.subjectId,
+          settingsStamp: body.settingsStamp,
+          devices: devices.map(({ deviceId, name, lastConnectivity }) => ({ deviceId, name, lastConnectivity })),
+          pings: pings.map(({ receiverDeviceId, senderDeviceId, type, token }) => ({ receiverDeviceId, senderDeviceId, type, token })),
+          seen: getDeviceStates(familyId, devices.map((device) => device.deviceId))
+        })
+      })
+
+      res.json(status)
     } catch (ex) {
       next(ex)
     }

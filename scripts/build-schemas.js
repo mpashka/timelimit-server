@@ -63,6 +63,7 @@ const types = [
   'GetAppUsageRequest',
   'GetAppIconsRequest',
   'GetLaunchableAppsRequest',
+  'GetSettingsApplyStatusRequest',
   'IdentityTokenPayload',
   'DeleteAccountPayload',
 ]

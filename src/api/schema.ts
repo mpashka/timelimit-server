@@ -169,6 +169,15 @@ export interface GetLaunchableAppsRequest {
   parentPasswordSecondHash: string
 }
 
+// @tag:settings-apply
+export interface GetSettingsApplyStatusRequest {
+  deviceAuthToken: string
+  parentUserId: string
+  parentPasswordSecondHash: string
+  userId: string
+  settingsStamp: string
+}
+
 export interface RequestIdentityTokenRequest {
   deviceAuthToken: string
   parentUserId: string
