@@ -13,12 +13,17 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+import { ConnectedDevicesManager } from '../../connected-devices'
 import { ServerDeviceState } from '../../object/serverdatastatus'
 
 // @tag:device-state
-// ponytail: kept in the memory of this one process, empty after a restart until every device
-// syncs again; move to a table when the server runs more than one process
+// ponytail: kept in the memory of this one process; after a restart a device is online again once
+// its websocket reconnects, the app is unknown until it changes; move to a table when the server
+// runs more than one process
 const states = new Map<string, Map<string, ServerDeviceState>>()
+// open websockets of devices: a device with one is online without syncing; a second counter next
+// to the websocket's own, which is not reachable from the sync and parent handlers
+const sockets = new ConnectedDevicesManager()
 
 function stateOf (familyId: string, deviceId: string): ServerDeviceState {
   let family = states.get(familyId)
@@ -42,6 +47,17 @@ export function reportDeviceSeen (familyId: string, deviceId: string) {
   stateOf(familyId, deviceId).seen = Date.now()
 }
 
+export function reportDeviceConnected (familyId: string, deviceId: string) {
+  sockets.reportDeviceConnected({ key: ConnectedDevicesManager.buildKey({ familyId, deviceId }) })
+}
+
+export function reportDeviceDisconnected (familyId: string, deviceId: string) {
+  const key = ConnectedDevicesManager.buildKey({ familyId, deviceId })
+
+  sockets.reportDeviceDisconnected({ key })
+  if (!sockets.isDeviceConnected({ key })) reportDeviceSeen(familyId, deviceId)
+}
+
 export function reportForegroundApp (familyId: string, deviceId: string, packageName: string) {
   const state = stateOf(familyId, deviceId)
   const now = Date.now()
@@ -54,11 +70,18 @@ export function reportForegroundApp (familyId: string, deviceId: string, package
   }
 }
 
+// a device with an open websocket is seen now: a websocket without app switches and syncs stays
+// open for hours, and clients count a device online by the age of seen
 export function getDeviceStates (familyId: string, deviceIds: Array<string>): Array<ServerDeviceState> {
   const family = states.get(familyId)
+  const now = Date.now()
 
   return deviceIds.flatMap((deviceId) => {
     const state = family?.get(deviceId)
+
+    if (sockets.isDeviceConnected({ key: ConnectedDevicesManager.buildKey({ familyId, deviceId }) })) {
+      return [{ ...(state ?? { deviceId, app: '', appSince: 0 }), seen: now }]
+    }
 
     return state ? [{ ...state }] : []
   })

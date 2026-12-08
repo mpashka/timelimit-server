@@ -19,6 +19,7 @@ import { EventEmitter } from 'events'
 import { Server } from 'socket.io'
 import { ConnectedDevicesManager, VisibleConnectedDevicesManager } from '../connected-devices'
 import { SimpleDatabase } from '../database/simple'
+import { reportDeviceConnected, reportDeviceDisconnected } from '../function/device-state'
 import { deviceByAuthTokenRoom } from './rooms'
 
 export const createWebsocketHandler = ({ connectedDevicesManager, database }: {
@@ -83,6 +84,7 @@ export const createWebsocketHandler = ({ connectedDevicesManager, database }: {
           })
 
           connectedDevicesManager.connectedDevicesManager.reportDeviceConnected({ key })
+          reportDeviceConnected(deviceEntry.familyId, deviceEntry.deviceId) // @tag:device-state
           const { shutdown } = connectedDevicesManager.observeConnectedDevicesOfFamily({
             familyId: deviceEntry.familyId,
             listener: (connectedDevices) => {
@@ -92,6 +94,7 @@ export const createWebsocketHandler = ({ connectedDevicesManager, database }: {
 
           socket.on('disconnect', () => {
             connectedDevicesManager.connectedDevicesManager.reportDeviceDisconnected({ key })
+            reportDeviceDisconnected(deviceEntry.familyId, deviceEntry.deviceId) // @tag:device-state
             shutdown()
           })
         }
