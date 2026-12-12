@@ -41,6 +41,8 @@ export function createWebhookChildRequestNotifier ({ url, secret }: { url: strin
     if (!response.ok) {
       throw new WebhookSendException('child request webhook ' + url + ' answered ' + response.status + ': ' + await response.text())
     }
+
+    console.log('sent webhook notice about child request ' + notice.requestId)
   }
 }
 

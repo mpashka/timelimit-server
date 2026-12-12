@@ -59,4 +59,5 @@ export const telegramChildRequestNotifier: ChildRequestNotifier | null = botToke
     }
 
     await sendTelegramMessage(getTelegramChildRequestText(notice, parentConsoleUrl))
+    console.log('sent Telegram notice about child request ' + notice.requestId)
   }
