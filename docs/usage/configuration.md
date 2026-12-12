@@ -62,16 +62,11 @@
   - multiple ids can be separated by ``,``
   - the sign in follows ``MAIL_WHITELIST`` and ``MAIL_SERVER_BLACKLIST`` like the mail login
   - if not set, then ``/auth/sign-in-by-google`` responds with ``501 Not Implemented``
-- TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
-  - token of a Telegram bot and the chat (a parents' group) it posts new child requests to
-  - one chat for the whole server; the messages are rate limited per child
-  - if one of them is not set, then no Telegram messages are sent
-- PARENT_CONSOLE_URL
-  - address of the parent web console, for example ``https://example.org/console/``
-  - the Telegram message links to ``PARENT_CONSOLE_URL#/requests``; without it the message has no link
 - CHILD_REQUEST_WEBHOOK_URL, CHILD_REQUEST_WEBHOOK_SECRET
   - every new child request is posted as JSON (``familyId``, ``requestId``, ``childId``, ``childName``,
     ``deviceName``, ``appTitle``, ``categoryTitle``, ``word``) to this URL with the header
-    ``X-Child-Request-Secret`` set to the secret; the parent web console uses it to send Web Push
-  - one receiver for the whole server; the posts are rate limited per child like the Telegram messages
+    ``X-Child-Request-Secret`` set to the secret; the parent web console uses it to send Telegram
+    messages and Web Push by the family's settings
+  - one receiver for the whole server; the posts are rate limited per child (3 in 5 minutes, 20 a day)
+    and to 20 a minute in all, which keeps the Telegram messages within the limit of a group
   - if one of them is not set, then no webhook posts are sent

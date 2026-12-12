@@ -27,7 +27,7 @@ const childLimitDay: RateLimiterAbstract = new RateLimiterMemory({
   duration: 60 * 60 * 24
 })
 
-// Telegram allows a bot about 20 messages per minute into one group
+// Telegram allows a bot about 20 messages per minute into one group; the BFF behind the webhook sends there
 const channelLimitMinute: RateLimiterAbstract = new RateLimiterMemory({
   keyPrefix: 'timelimit:childrequestnotice:channel:minute',
   points: 20,

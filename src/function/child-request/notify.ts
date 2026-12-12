@@ -14,7 +14,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import { Database, Transaction } from '../../database'
-import { telegramChildRequestNotifier } from './telegram'
 import { webhookChildRequestNotifier } from './webhook'
 
 export interface ChildRequestNotice {
@@ -31,8 +30,8 @@ export interface ChildRequestNotice {
 export type ChildRequestNotifier = (notice: ChildRequestNotice) => Promise<void>
 
 // @tag:child-request-notify
-// ponytail: Telegram and a webhook (the parent console BFF sends Web Push from it), FCM goes into this list when it exists
-export const childRequestNotifiers: Array<ChildRequestNotifier> = [telegramChildRequestNotifier, webhookChildRequestNotifier].filter((item): item is ChildRequestNotifier => item !== null)
+// ponytail: only the webhook — the parent console BFF behind it sends to Telegram and Web Push by the family's settings; FCM goes into this list when it exists
+export const childRequestNotifiers: Array<ChildRequestNotifier> = [webhookChildRequestNotifier].filter((item): item is ChildRequestNotifier => item !== null)
 
 // @tag:child-request-notify
 export async function getChildRequestNotice ({ database, transaction, familyId, requestId, childId, deviceId, packageName, categoryId, word }: {

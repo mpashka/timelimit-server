@@ -16,7 +16,8 @@
 import { canSendChildRequestNotice } from '../../util/ratelimit-childrequestnotice'
 import type { ChildRequestNotice, ChildRequestNotifier } from './notify'
 
-const requestTimeoutMs = 10 * 1000
+// the BFF answers after its own Telegram and Web Push sends, each up to 10 s and in parallel
+const requestTimeoutMs = 20 * 1000
 
 class WebhookSendException extends Error {}
 
