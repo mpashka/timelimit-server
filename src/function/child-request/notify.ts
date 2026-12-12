@@ -15,6 +15,7 @@
  */
 import { Database, Transaction } from '../../database'
 import { telegramChildRequestNotifier } from './telegram'
+import { webhookChildRequestNotifier } from './webhook'
 
 export interface ChildRequestNotice {
   familyId: string
@@ -30,8 +31,8 @@ export interface ChildRequestNotice {
 export type ChildRequestNotifier = (notice: ChildRequestNotice) => Promise<void>
 
 // @tag:child-request-notify
-// ponytail: only Telegram for now, Web Push and FCM go into this list when they exist
-export const childRequestNotifiers: Array<ChildRequestNotifier> = [telegramChildRequestNotifier].filter((item): item is ChildRequestNotifier => item !== null)
+// ponytail: Telegram and a webhook (the parent console BFF sends Web Push from it), FCM goes into this list when it exists
+export const childRequestNotifiers: Array<ChildRequestNotifier> = [telegramChildRequestNotifier, webhookChildRequestNotifier].filter((item): item is ChildRequestNotifier => item !== null)
 
 // @tag:child-request-notify
 export async function getChildRequestNotice ({ database, transaction, familyId, requestId, childId, deviceId, packageName, categoryId, word }: {

@@ -1,0 +1,52 @@
+/*
+ * server component for the TimeLimit App
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, version 3 of the License.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+import { canSendChildRequestNotice } from '../../util/ratelimit-childrequestnotice'
+import type { ChildRequestNotice, ChildRequestNotifier } from './notify'
+
+const requestTimeoutMs = 10 * 1000
+
+class WebhookSendException extends Error {}
+
+// @tag:child-request-notify
+export function createWebhookChildRequestNotifier ({ url, secret }: { url: string, secret: string }): ChildRequestNotifier | null {
+  if (url === '' || secret === '') return null
+
+  return async (notice: ChildRequestNotice) => {
+    if (!await canSendChildRequestNotice({ channel: 'webhook', familyId: notice.familyId, childId: notice.childId })) {
+      console.warn('skipped webhook notice about child request ' + notice.requestId + ': rate limit')
+
+      return
+    }
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Child-Request-Secret': secret },
+      body: JSON.stringify(notice),
+      signal: AbortSignal.timeout(requestTimeoutMs)
+    })
+
+    if (!response.ok) {
+      throw new WebhookSendException('child request webhook ' + url + ' answered ' + response.status + ': ' + await response.text())
+    }
+  }
+}
+
+// @tag:child-request-notify
+// ponytail: one receiver for the whole server (the parent console BFF next to it), fits a server of one family
+export const webhookChildRequestNotifier = createWebhookChildRequestNotifier({
+  url: process.env.CHILD_REQUEST_WEBHOOK_URL || '',
+  secret: process.env.CHILD_REQUEST_WEBHOOK_SECRET || ''
+})

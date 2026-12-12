@@ -69,3 +69,9 @@
 - PARENT_CONSOLE_URL
   - address of the parent web console, for example ``https://example.org/console/``
   - the Telegram message links to ``PARENT_CONSOLE_URL#/requests``; without it the message has no link
+- CHILD_REQUEST_WEBHOOK_URL, CHILD_REQUEST_WEBHOOK_SECRET
+  - every new child request is posted as JSON (``familyId``, ``requestId``, ``childId``, ``childName``,
+    ``deviceName``, ``appTitle``, ``categoryTitle``, ``word``) to this URL with the header
+    ``X-Child-Request-Secret`` set to the secret; the parent web console uses it to send Web Push
+  - one receiver for the whole server; the posts are rate limited per child like the Telegram messages
+  - if one of them is not set, then no webhook posts are sent
