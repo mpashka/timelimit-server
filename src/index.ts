@@ -16,6 +16,7 @@
  */
 
 import { Server } from 'http'
+import * as net from 'net'
 import { pid } from 'process'
 import { createApi } from './api'
 import { config } from './config'
@@ -28,6 +29,12 @@ import { createWebsocketHandler } from './websocket'
 import { initWorkers } from './worker'
 
 async function main () {
+  // @tag:child-request-notify
+  // Node tries each address of a host for 250 ms, then the next one. On a node without an IPv6 route
+  // one IPv4 connect slower than that fails the whole fetch (Telegram, 2026-12-12); 2 s also lets
+  // one lost SYN be resent.
+  // ponytail: cast because @types/node is still 16 and lacks the function (Node 18.18+); drop it with the types bump
+  (net as typeof net & { setDefaultAutoSelectFamilyAttemptTimeout: (ms: number) => void }).setDefaultAutoSelectFamilyAttemptTimeout(2000)
   await defaultUmzug.up()
   const legacyDatabase = defaultDatabase
   const eventHandler: EventHandler = new InMemoryEventHandler()
