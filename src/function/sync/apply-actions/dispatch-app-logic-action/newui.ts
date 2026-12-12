@@ -18,6 +18,7 @@ import {
   ForgetNewAppAction, GrantByParentCodeAction, ReportAppIconsAction, ReportNewAppAction, SetAppUsageAction, SetForegroundAppAction
 } from '../../../../action'
 import { isAppIconReplacedBy } from '../../../../action/newuiapplogic'
+import { appLevelNamesOnDevice } from '../../../../model/appspecifier'
 import { parentCodeAt, parentCodeStepMs } from '../../../../model/parentcode'
 import { reportForegroundApp } from '../../../device-state'
 import { putAppAllowance } from '../dispatch-parent-action/setappallowance'
@@ -141,8 +142,13 @@ export async function dispatchReportNewApp ({ deviceId, action, cache }: { devic
 
   const categoryIds = (await database.category.findAll({ where: { familyId: cache.familyId, childId }, attributes: ['categoryId'], transaction }))
     .map((item) => item.categoryId)
+  // @tag:new-app-report
   const assigned = await database.categoryApp.count({
-    where: { familyId: cache.familyId, categoryId: { [Sequelize.Op.in]: categoryIds }, packageName: action.packageName },
+    where: {
+      familyId: cache.familyId,
+      categoryId: { [Sequelize.Op.in]: categoryIds },
+      packageName: { [Sequelize.Op.in]: appLevelNamesOnDevice({ packageName: action.packageName, deviceId }) }
+    },
     transaction
   })
 

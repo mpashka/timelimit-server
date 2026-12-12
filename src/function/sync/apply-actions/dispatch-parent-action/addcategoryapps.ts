@@ -18,6 +18,7 @@
 import * as Sequelize from 'sequelize'
 import { AddCategoryAppsAction } from '../../../../action'
 import { CategoryAppAttributes } from '../../../../database/categoryapp'
+import { isNewAppDecidedBy, parseAppSpecifier } from '../../../../model/appspecifier'
 import { getCategoryWithParentCategories, GetParentCategoriesException } from '../../../../util/category'
 import { Cache } from '../cache'
 import { SourceUserNotFoundException } from '../exception/illegal-state'
@@ -187,13 +188,30 @@ export async function dispatchAddCategoryApps ({ action, cache, fromChildSelfLim
     }
   )
 
-  // @tag:new-app
-  const decided = await cache.transaction.legacy.database.newApp.destroy({
-    where: { familyId: cache.familyId, userId: childId, packageName: { [Sequelize.Op.in]: action.packageNames } },
+  // @tag:new-app @tag:new-app-report
+  // ponytail: NewApps keeps one row per child and package with the last reporting device, so pkg@D
+  // decides the row only when D reported it last; a per-device row would be needed to be exact
+  const newApps = await cache.transaction.legacy.database.newApp.findAll({
+    attributes: ['packageName', 'deviceId'],
+    where: {
+      familyId: cache.familyId,
+      userId: childId,
+      packageName: { [Sequelize.Op.in]: [...new Set(action.packageNames.map((name) => parseAppSpecifier(name).packageName))] }
+    },
     transaction: cache.transaction.legacy.transaction
   })
+  const decided = newApps
+    .filter((item) => isNewAppDecidedBy({ names: action.packageNames, packageName: item.packageName, deviceId: item.deviceId }))
+    .map((item) => item.packageName)
 
-  if (decided > 0) cache.invalidiateUserList = true
+  if (decided.length > 0) {
+    await cache.transaction.legacy.database.newApp.destroy({
+      where: { familyId: cache.familyId, userId: childId, packageName: { [Sequelize.Op.in]: decided } },
+      transaction: cache.transaction.legacy.transaction
+    })
+
+    cache.invalidiateUserList = true
+  }
 
   oldCategories.forEach((categoryId) => cache.categoriesWithModifiedApps.add(categoryId))
   cache.categoriesWithModifiedApps.add(action.categoryId)
