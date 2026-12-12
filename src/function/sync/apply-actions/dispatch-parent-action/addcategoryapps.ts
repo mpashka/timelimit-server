@@ -188,7 +188,7 @@ export async function dispatchAddCategoryApps ({ action, cache, fromChildSelfLim
     }
   )
 
-  // @tag:new-app @tag:new-app-report
+  // @tag:new-app
   // ponytail: NewApps keeps one row per child and package with the last reporting device, so pkg@D
   // decides the row only when D reported it last; a per-device row would be needed to be exact
   const newApps = await cache.transaction.legacy.database.newApp.findAll({

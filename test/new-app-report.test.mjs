@@ -1,4 +1,4 @@
-// @tag:new-app-report
+// @tag:new-app
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import appspecifier from '../build/model/appspecifier.js'

@@ -20,7 +20,7 @@ export interface AppSpecifier {
   deviceId: string | null
 }
 
-// @tag:new-app-report
+// @tag:new-app
 // pkg[:activity][@deviceId] must parse as AppSpecifier.decode does on the tablet, or the server and the tablet disagree on the category
 export function parseAppSpecifier (input: string): AppSpecifier {
   const activityIndex = input.indexOf(':')
@@ -34,11 +34,11 @@ export function parseAppSpecifier (input: string): AppSpecifier {
   }
 }
 
-// @tag:new-app-report
+// @tag:new-app
 export const appLevelNamesOnDevice = ({ packageName, deviceId }: { packageName: string, deviceId: string }) =>
   [packageName, packageName + '@' + deviceId]
 
-// @tag:new-app-report
+// @tag:new-app
 export const isNewAppDecidedBy = ({ names, packageName, deviceId }: { names: Array<string>, packageName: string, deviceId: string }) =>
   names.map(parseAppSpecifier).some((item) =>
     item.packageName === packageName && item.activityName === null && (item.deviceId === null || item.deviceId === deviceId)

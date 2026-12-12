@@ -142,7 +142,7 @@ export async function dispatchReportNewApp ({ deviceId, action, cache }: { devic
 
   const categoryIds = (await database.category.findAll({ where: { familyId: cache.familyId, childId }, attributes: ['categoryId'], transaction }))
     .map((item) => item.categoryId)
-  // @tag:new-app-report
+  // @tag:new-app
   const assigned = await database.categoryApp.count({
     where: {
       familyId: cache.familyId,
