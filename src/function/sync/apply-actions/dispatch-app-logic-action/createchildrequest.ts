@@ -17,6 +17,7 @@ import * as Sequelize from 'sequelize'
 import { CreateChildRequestAction } from '../../../../action'
 import { childRequestRetention, getNewChildRequestRefusal } from '../../../../model/childrequest'
 import { toServerChildRequest } from '../../../child-request'
+import { childRequestNotifiers, getChildRequestNotice } from '../../../child-request/notify'
 import { Cache } from '../cache'
 import { childOfDevice } from './newui'
 import { ChildRequestRefusedException } from '../exception/child-request'
@@ -71,6 +72,21 @@ export async function dispatchCreateChildRequest ({ deviceId, action, cache }: {
     answerParentUserId: '',
     answeredAt: '0'
   }, { transaction: transaction.legacy.transaction })
+
+  // @tag:child-request-notify
+  if (childRequestNotifiers.length > 0) {
+    cache.newChildRequestNotices.push(await getChildRequestNotice({
+      database,
+      transaction: transaction.legacy.transaction,
+      familyId,
+      requestId: action.requestId,
+      childId,
+      deviceId,
+      packageName: action.packageName,
+      categoryId: action.categoryId,
+      word: action.word
+    }))
+  }
 
   cache.invalidiateUserList = true
   cache.incrementTriggeredSyncLevel(2)

@@ -22,6 +22,7 @@ import { SimpleDatabase } from '../../../database/simple'
 import { shouldRetryWithException } from '../../../database'
 import { EventHandler } from '../../../monitoring/eventhandler'
 import { WebsocketApi } from '../../../websocket'
+import { sendChildRequestNotices } from '../../child-request/notify'
 import { notifyClientsAboutChangesDelayed } from '../../websocket'
 import { getApplyActionBaseInfo } from './baseinfo'
 import { Cache } from './cache'
@@ -147,6 +148,13 @@ export const applyActionsFromDevice = async ({ database, request, websocket, con
       generalLevel: cache.triggeredSyncLevel,
       targetedLevels: cache.targetedTriggeredSyncLevels
     })
+
+    // @tag:child-request-notify
+    if (cache.newChildRequestNotices.length > 0) {
+      transaction.enqueueAfterCommit(() => {
+        void sendChildRequestNotices(cache.newChildRequestNotices)
+      })
+    }
 
     if (cache.triggeredSyncLevel === 2) {
       transaction.enqueueAfterCommit(() => {

@@ -22,6 +22,7 @@ import { VisibleConnectedDevicesManager } from '../../../connected-devices'
 import { SimpleDatabaseTransaction } from '../../../database/simple'
 import { setToList } from '../../../util/list'
 import { generateVersionId } from '../../../util/token'
+import { ChildRequestNotice } from '../../child-request/notify'
 import { SourceUserNotFoundException } from './exception/illegal-state'
 import { InvalidChildActionIntegrityValue } from './exception/integrity'
 
@@ -40,6 +41,9 @@ export class Cache {
   categoriesWithModifiedTasks = new Set<string>()
 
   devicesWithModifiedShowDeviceConnected = new Map<string, boolean>()
+
+  // @tag:child-request-notify
+  readonly newChildRequestNotices: Array<ChildRequestNotice> = []
 
   invalidiateUserList = false
   invalidiateDeviceList = false
