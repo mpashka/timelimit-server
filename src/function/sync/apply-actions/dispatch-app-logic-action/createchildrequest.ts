@@ -15,12 +15,13 @@
  */
 import * as Sequelize from 'sequelize'
 import { CreateChildRequestAction } from '../../../../action'
-import { childRequestRetention, getNewChildRequestRefusal } from '../../../../model/childrequest'
+import { childRequestRetention, getNewChildRequestRefusal, isCategoryRequest } from '../../../../model/childrequest'
 import { toServerChildRequest } from '../../../child-request'
 import { childRequestNotifiers, getChildRequestNotice } from '../../../child-request/notify'
 import { Cache } from '../cache'
 import { childOfDevice } from './newui'
 import { ChildRequestRefusedException } from '../exception/child-request'
+import { MissingCategoryException } from '../exception/missing-item'
 
 // @tag:child-request
 export async function dispatchCreateChildRequest ({ deviceId, action, cache }: {
@@ -43,6 +44,16 @@ export async function dispatchCreateChildRequest ({ deviceId, action, cache }: {
 
   if (childId === null) throw new ChildRequestRefusedException('the sender is not a device of a child')
 
+  if (isCategoryRequest(action)) {
+    const category = await database.category.findOne({
+      where: { familyId, categoryId: action.categoryId, childId },
+      attributes: ['categoryId'],
+      transaction: transaction.legacy.transaction
+    })
+
+    if (!category) throw new MissingCategoryException()
+  }
+
   await database.childRequest.destroy({
     where: { familyId, createdAt: { [Sequelize.Op.lt]: (now - childRequestRetention).toString(10) } },
     transaction: transaction.legacy.transaction
@@ -53,7 +64,7 @@ export async function dispatchCreateChildRequest ({ deviceId, action, cache }: {
     transaction: transaction.legacy.transaction
   })
 
-  const refusal = getNewChildRequestRefusal({ existing: existing.map(toServerChildRequest), packageName: action.packageName, now })
+  const refusal = getNewChildRequestRefusal({ existing: existing.map(toServerChildRequest), packageName: action.packageName, categoryId: action.categoryId, now })
 
   if (refusal !== null) throw new ChildRequestRefusedException(refusal)
 

@@ -52,16 +52,21 @@ export interface ServerAppAllowance {
 export const repeatAfterOf = (kind: ChildRequestAnswerKind, at: number) => kind === 'deny' ? at + childRequestRepeatAfterDenial : 0
 
 // @tag:child-request
-export function getNewChildRequestRefusal ({ existing, packageName, now }: {
+export const isCategoryRequest = ({ packageName }: { packageName: string }) => packageName === ''
+
+// @tag:child-request
+export function getNewChildRequestRefusal ({ existing, packageName, categoryId, now }: {
   existing: Array<ServerChildRequest>
   packageName: string
+  categoryId: string
   now: number
 }): string | null {
   for (const request of existing) {
     if (request.packageName !== packageName) continue
+    if (isCategoryRequest({ packageName }) && request.categoryId !== categoryId) continue
 
-    if (request.answer === undefined && now < request.expiresAt) return 'a request for this app is still waiting'
-    if (request.answer !== undefined && now < request.answer.repeatAfter) return 'the parent denied this app less than 30 minutes ago'
+    if (request.answer === undefined && now < request.expiresAt) return 'a request for this app or category is still waiting'
+    if (request.answer !== undefined && now < request.answer.repeatAfter) return 'the parent denied this app or category less than 30 minutes ago'
   }
 
   return null

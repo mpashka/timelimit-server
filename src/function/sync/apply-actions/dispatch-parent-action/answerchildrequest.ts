@@ -14,7 +14,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import { AnswerChildRequestAction } from '../../../../action'
-import { maxAllowanceDuration } from '../../../../model/childrequest'
+import { isCategoryRequest, maxAllowanceDuration } from '../../../../model/childrequest'
 import { Cache } from '../cache'
 import { ChildRequestRefusedException, MissingChildRequestException } from '../exception/child-request'
 import { MissingCategoryException } from '../exception/missing-item'
@@ -40,6 +40,10 @@ export async function dispatchAnswerChildRequest ({ action, cache, parentUserId 
 
   if (action.answer !== 'deny' && (action.until <= now || action.until > now + maxAllowanceDuration)) {
     throw new ChildRequestRefusedException('until must be within the next 48 hours')
+  }
+
+  if (action.answer === 'app' && isCategoryRequest(request)) {
+    throw new ChildRequestRefusedException('the child asked for a category, not for an app')
   }
 
   if (action.answer === 'app') {

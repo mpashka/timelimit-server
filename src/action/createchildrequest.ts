@@ -37,7 +37,9 @@ export class CreateChildRequestAction extends AppLogicAction {
 
     assertIdWithinFamily({ actionType, field: 'requestId', value: requestId })
     if (categoryId !== '') assertIdWithinFamily({ actionType, field: 'categoryId', value: categoryId })
-    assertPackageName({ actionType, packageName })
+    // an empty packageName asks for the whole category
+    if (packageName !== '') assertPackageName({ actionType, packageName })
+    else if (categoryId === '') throw new InvalidActionParameterException({ actionType, staticMessage: 'packageName and categoryId are both empty' })
     assertWord({ actionType, word })
 
     this.requestId = requestId

@@ -14,6 +14,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import { Database, Transaction } from '../../database'
+import { isCategoryRequest } from '../../model/childrequest'
 import { webhookChildRequestNotifier } from './webhook'
 
 export interface ChildRequestNotice {
@@ -22,6 +23,7 @@ export interface ChildRequestNotice {
   childId: string
   childName: string
   deviceName: string
+  /** empty when the child asks for the whole category */
   appTitle: string
   categoryTitle: string
   word: string
@@ -47,7 +49,9 @@ export async function getChildRequestNotice ({ database, transaction, familyId, 
 }): Promise<ChildRequestNotice> {
   const child = await database.user.findOne({ where: { familyId, userId: childId }, attributes: ['name'], transaction })
   const device = await database.device.findOne({ where: { familyId, deviceId }, attributes: ['name'], transaction })
-  const app = await database.appIcon.findOne({ where: { familyId, packageName }, attributes: ['title'], transaction })
+  const app = isCategoryRequest({ packageName })
+    ? null
+    : await database.appIcon.findOne({ where: { familyId, packageName }, attributes: ['title'], transaction })
   const category = categoryId === ''
     ? null
     : await database.category.findOne({ where: { familyId, categoryId }, attributes: ['title'], transaction })
@@ -59,7 +63,7 @@ export async function getChildRequestNotice ({ database, transaction, familyId, 
     childName: child?.name || childId,
     deviceName: device?.name || deviceId,
     appTitle: app?.title || packageName,
-    categoryTitle: category?.title || '',
+    categoryTitle: category?.title || (isCategoryRequest({ packageName }) ? categoryId : ''),
     word
   }
 }
