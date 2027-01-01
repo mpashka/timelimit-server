@@ -20,6 +20,7 @@ const ofChild = { ...family, userId: 'chi001' }
 
 test('a messenger peer is told from apps and other pseudo apps', () => {
   assert.equal(messengerpeer.messengerOfPeer('.peer.tg.12345'), 'tg')
+  assert.equal(messengerpeer.messengerOfPeer('.peer.ya.0/0/5f3c-11'), 'ya')
   for (const other of ['com.peer.tg.1', '.dummy.peer', '.peer.tg', '.peer.tg.1@dev001', '.peer.tg.1:x']) {
     assert.equal(messengerpeer.isMessengerPeer(other), false, other)
   }

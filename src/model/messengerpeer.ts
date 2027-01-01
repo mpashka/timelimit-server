@@ -17,7 +17,7 @@
 // @tag:messenger-peer
 // A MessengerPeer — one account or one group in one messenger — is assigned to categories like an app,
 // under a pseudo package name: .peer.<messenger>.<id>
-const messengerPeerPattern = /^\.peer\.([a-z]+)\.[A-Za-z0-9_.-]+$/
+const messengerPeerPattern = /^\.peer\.([a-z]+)\.[^@:\s]+$/
 
 /** the short name of the messenger, null if this is not a MessengerPeer */
 export const messengerOfPeer = (packageName: string): string | null => messengerPeerPattern.exec(packageName)?.[1] ?? null
