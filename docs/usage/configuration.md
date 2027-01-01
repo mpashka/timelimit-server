@@ -67,6 +67,9 @@
     ``deviceName``, ``appTitle``, ``categoryTitle``, ``word``) to this URL with the header
     ``X-Child-Request-Secret`` set to the secret; the parent web console uses it to send Telegram
     messages and Web Push by the family's settings
+  - new messenger peers of a child are posted to the same URL, collected into one post: ``kind`` is
+    ``new-peers``, then ``familyId``, ``childId``, ``childName``, ``deviceName``, ``count`` and ``titles``
+    (the first five); at most 20 a day per child
   - one receiver for the whole server; the posts are rate limited per child (3 in 5 minutes, 20 a day)
     and to 20 a minute in all, which keeps the Telegram messages within the limit of a group
   - if one of them is not set, then no webhook posts are sent

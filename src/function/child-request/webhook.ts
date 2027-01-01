@@ -22,7 +22,24 @@ const requestTimeoutMs = 20 * 1000
 class WebhookSendException extends Error {}
 
 // @tag:child-request-notify
-export function createWebhookChildRequestNotifier ({ url, secret }: { url: string, secret: string }): ChildRequestNotifier | null {
+export interface WebhookConfig { url: string, secret: string }
+
+// @tag:child-request-notify
+export async function postToWebhook ({ url, secret }: WebhookConfig, body: object): Promise<void> {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Child-Request-Secret': secret },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(requestTimeoutMs)
+  })
+
+  if (!response.ok) {
+    throw new WebhookSendException('child request webhook ' + url + ' answered ' + response.status + ': ' + await response.text())
+  }
+}
+
+// @tag:child-request-notify
+export function createWebhookChildRequestNotifier ({ url, secret }: WebhookConfig): ChildRequestNotifier | null {
   if (url === '' || secret === '') return null
 
   return async (notice: ChildRequestNotice) => {
@@ -32,16 +49,7 @@ export function createWebhookChildRequestNotifier ({ url, secret }: { url: strin
       return
     }
 
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Child-Request-Secret': secret },
-      body: JSON.stringify(notice),
-      signal: AbortSignal.timeout(requestTimeoutMs)
-    })
-
-    if (!response.ok) {
-      throw new WebhookSendException('child request webhook ' + url + ' answered ' + response.status + ': ' + await response.text())
-    }
+    await postToWebhook({ url, secret }, notice)
 
     console.log('sent webhook notice about child request ' + notice.requestId)
   }
@@ -49,7 +57,10 @@ export function createWebhookChildRequestNotifier ({ url, secret }: { url: strin
 
 // @tag:child-request-notify
 // ponytail: one receiver for the whole server (the parent console BFF next to it), fits a server of one family
-export const webhookChildRequestNotifier = createWebhookChildRequestNotifier({
+const config: WebhookConfig = {
   url: process.env.CHILD_REQUEST_WEBHOOK_URL || '',
   secret: process.env.CHILD_REQUEST_WEBHOOK_SECRET || ''
-})
+}
+
+export const childRequestWebhook: WebhookConfig | null = config.url === '' || config.secret === '' ? null : config
+export const webhookChildRequestNotifier = createWebhookChildRequestNotifier(config)

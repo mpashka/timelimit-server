@@ -25,6 +25,9 @@
       "$ref": "#/definitions/SerializedForgetNewAppAction"
     },
     {
+      "$ref": "#/definitions/SerializedReplacePeerAction"
+    },
+    {
       "$ref": "#/definitions/SerializedSetForegroundAppAction"
     },
     {
@@ -416,6 +419,30 @@
         "type"
       ],
       "title": "SerializedForgetNewAppAction"
+    },
+    "SerializedReplacePeerAction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "REPLACE_PEER"
+          ]
+        },
+        "oldPackageName": {
+          "type": "string"
+        },
+        "newPackageName": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "newPackageName",
+        "oldPackageName",
+        "type"
+      ],
+      "title": "SerializedReplacePeerAction"
     },
     "SerializedSetForegroundAppAction": {
       "type": "object",

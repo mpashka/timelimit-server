@@ -23,6 +23,7 @@ import { SimpleDatabaseTransaction } from '../../../database/simple'
 import { setToList } from '../../../util/list'
 import { generateVersionId } from '../../../util/token'
 import { ChildRequestNotice } from '../../child-request/notify'
+import { NewPeer } from '../../messenger-peer/notify'
 import { SourceUserNotFoundException } from './exception/illegal-state'
 import { InvalidChildActionIntegrityValue } from './exception/integrity'
 
@@ -44,6 +45,10 @@ export class Cache {
 
   // @tag:child-request-notify
   readonly newChildRequestNotices: Array<ChildRequestNotice> = []
+
+  // @tag:messenger-peer
+  readonly newPeers: Array<NewPeer> = []
+  readonly replacedPeers: Array<Pick<NewPeer, 'familyId' | 'childId' | 'packageName'>> = []
 
   invalidiateUserList = false
   invalidiateDeviceList = false

@@ -27,6 +27,14 @@ const childLimitDay: RateLimiterAbstract = new RateLimiterMemory({
   duration: 60 * 60 * 24
 })
 
+// @tag:messenger-peer
+// its own budget: new chats must not use up the notices about requests of the child
+const newPeerLimitDay: RateLimiterAbstract = new RateLimiterMemory({
+  keyPrefix: 'timelimit:newpeernotice:child:day',
+  points: 20,
+  duration: 60 * 60 * 24
+})
+
 // Telegram allows a bot about 20 messages per minute into one group; the BFF behind the webhook sends there
 const channelLimitMinute: RateLimiterAbstract = new RateLimiterMemory({
   keyPrefix: 'timelimit:childrequestnotice:channel:minute',
@@ -42,6 +50,18 @@ export const canSendChildRequestNotice = async ({ channel, familyId, childId }: 
     await childLimitFiveMinutes.consume(childKey)
     await childLimitDay.consume(childKey)
     await channelLimitMinute.consume(channel)
+
+    return true
+  } catch (ex) {
+    return false
+  }
+}
+
+// @tag:messenger-peer
+export const canSendNewPeerNotice = async ({ familyId, childId }: { familyId: string, childId: string }) => {
+  try {
+    await newPeerLimitDay.consume(familyId + ':' + childId)
+    await channelLimitMinute.consume('webhook')
 
     return true
   } catch (ex) {

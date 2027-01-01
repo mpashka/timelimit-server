@@ -69,10 +69,10 @@ export const generateServerDataStatus = async ({
     ),
     message,
     // ponytail: levels 10 (url filter), 11 (parent sessions) and 12 (child requests, app
-    // allowances, parent code) and 17 (/parent/get-settings-apply-status) are ours; recheck
+    // allowances, parent code), 17 (/parent/get-settings-apply-status) and 18 (REPLACE_PEER) are ours; recheck
     // when upstream raises its level
-    // @tag:parent-console @tag:child-request @tag:settings-apply
-    apiLevel: 17
+    // @tag:parent-console @tag:child-request @tag:settings-apply @tag:messenger-peer
+    apiLevel: 18
   }
 
   // @tag:device-state

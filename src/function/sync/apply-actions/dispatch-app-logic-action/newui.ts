@@ -19,8 +19,10 @@ import {
 } from '../../../../action'
 import { isAppIconReplacedBy } from '../../../../action/newuiapplogic'
 import { appLevelNamesOnDevice } from '../../../../model/appspecifier'
+import { isMessengerPeer } from '../../../../model/messengerpeer'
 import { parentCodeAt, parentCodeStepMs } from '../../../../model/parentcode'
 import { reportForegroundApp } from '../../../device-state'
+import { newPeerNotices } from '../../../messenger-peer/notify'
 import { putAppAllowance } from '../dispatch-parent-action/setappallowance'
 import { Cache } from '../cache'
 import { ChildRequestRefusedException } from '../exception/child-request'
@@ -45,7 +47,7 @@ export async function childOfDevice ({ cache, deviceId }: { cache: Cache, device
   return child ? child.userId : null
 }
 
-async function requireChildOfDevice (cache: Cache, deviceId: string): Promise<string> {
+export async function requireChildOfDevice (cache: Cache, deviceId: string): Promise<string> {
   const childId = await childOfDevice({ cache, deviceId })
 
   if (childId === null) throw new ChildRequestRefusedException('the sender is not a device of a child')
@@ -163,6 +165,17 @@ export async function dispatchReportNewApp ({ deviceId, action, cache }: { devic
     await existing.save({ transaction })
   } else {
     await database.newApp.create({ ...where, ...values }, { transaction })
+
+    // @tag:messenger-peer
+    if (newPeerNotices !== null && isMessengerPeer(action.packageName)) {
+      const child = await database.user.findOne({ where: { familyId: cache.familyId, userId: childId }, attributes: ['name'], transaction })
+      const device = await database.device.findOne({ where: { familyId: cache.familyId, deviceId }, attributes: ['name'], transaction })
+
+      cache.newPeers.push({
+        familyId: cache.familyId, childId, packageName: action.packageName, title: action.title,
+        childName: child?.name || childId, deviceName: device?.name || deviceId
+      })
+    }
   }
 
   cache.invalidiateUserList = true

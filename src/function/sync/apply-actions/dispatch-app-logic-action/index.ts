@@ -23,6 +23,7 @@ import {
   CreateChildRequestAction,
   ForgetNewAppAction,
   GrantByParentCodeAction,
+  ReplacePeerAction,
   ReportAppIconsAction,
   ReportNewAppAction,
   SetAppUsageAction,
@@ -52,6 +53,7 @@ import { dispatchFinishKeyRequestAction } from './finishkeyrequest'
 import { dispatchForceSyncAction } from './forcesync'
 import { dispatchMarkTaskPendingAction } from './marktaskpendingaction'
 import { dispatchPingAction } from './ping'
+import { dispatchReplacePeer } from './replacepeer'
 import { dispatchReplyToKeyRequestAction } from './replytokeyrequest'
 import { dispatchSendKeyRequestAction } from './sendkeyrequest'
 import { dispatchSignOutAtDevice } from './signoutatdevice'
@@ -84,6 +86,8 @@ export const dispatchAppLogicAction = async ({ action, deviceId, cache, eventHan
     await dispatchReportAppIcons({ deviceId, action, cache })
   } else if (action instanceof ForgetNewAppAction) {
     await dispatchForgetNewApp({ deviceId, action, cache })
+  } else if (action instanceof ReplacePeerAction) {
+    await dispatchReplacePeer({ deviceId, action, cache })
   } else if (action instanceof SetForegroundAppAction) {
     await dispatchSetForegroundApp({ deviceId, action, cache })
   } else if (action instanceof FinishKeyRequestAction) {

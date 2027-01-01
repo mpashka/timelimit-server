@@ -2051,6 +2051,29 @@ const definitions = {
       "type"
     ]
   },
+  "SerializedReplacePeerAction": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "REPLACE_PEER"
+        ]
+      },
+      "oldPackageName": {
+        "type": "string"
+      },
+      "newPackageName": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "newPackageName",
+      "oldPackageName",
+      "type"
+    ]
+  },
   "SerializedSetForegroundAppAction": {
     "type": "object",
     "properties": {
@@ -4146,6 +4169,9 @@ export const isSerializedAppLogicAction: (value: unknown) => value is Serialized
     },
     {
       "$ref": "#/definitions/SerializedForgetNewAppAction"
+    },
+    {
+      "$ref": "#/definitions/SerializedReplacePeerAction"
     },
     {
       "$ref": "#/definitions/SerializedSetForegroundAppAction"

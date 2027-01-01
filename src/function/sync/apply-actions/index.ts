@@ -23,6 +23,7 @@ import { shouldRetryWithException } from '../../../database'
 import { EventHandler } from '../../../monitoring/eventhandler'
 import { WebsocketApi } from '../../../websocket'
 import { sendChildRequestNotices } from '../../child-request/notify'
+import { newPeerNotices } from '../../messenger-peer/notify'
 import { notifyClientsAboutChangesDelayed } from '../../websocket'
 import { getApplyActionBaseInfo } from './baseinfo'
 import { Cache } from './cache'
@@ -153,6 +154,16 @@ export const applyActionsFromDevice = async ({ database, request, websocket, con
     if (cache.newChildRequestNotices.length > 0) {
       transaction.enqueueAfterCommit(() => {
         void sendChildRequestNotices(cache.newChildRequestNotices)
+      })
+    }
+
+    // @tag:messenger-peer
+    if (newPeerNotices !== null && (cache.newPeers.length > 0 || cache.replacedPeers.length > 0)) {
+      const notices = newPeerNotices
+
+      transaction.enqueueAfterCommit(() => {
+        cache.newPeers.forEach((peer) => notices.add(peer))
+        cache.replacedPeers.forEach((peer) => notices.remove(peer))
       })
     }
 

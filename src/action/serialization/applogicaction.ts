@@ -21,8 +21,8 @@ import { AddUsedTimeActionVersion2, SerializedAddUsedTimeActionVersion2 } from '
 import { AppLogicAction } from '../basetypes'
 import { CreateChildRequestAction, SerializedCreateChildRequestAction } from '../createchildrequest'
 import {
-  ForgetNewAppAction, GrantByParentCodeAction, ReportAppIconsAction, ReportNewAppAction, SerializedReportAppIconsAction, SerializedForgetNewAppAction, SerializedGrantByParentCodeAction,
-  SerializedReportNewAppAction, SerializedSetAppUsageAction, SerializedSetForegroundAppAction, SetAppUsageAction, SetForegroundAppAction
+  ForgetNewAppAction, GrantByParentCodeAction, ReplacePeerAction, ReportAppIconsAction, ReportNewAppAction, SerializedReportAppIconsAction, SerializedForgetNewAppAction, SerializedGrantByParentCodeAction,
+  SerializedReplacePeerAction, SerializedReportNewAppAction, SerializedSetAppUsageAction, SerializedSetForegroundAppAction, SetAppUsageAction, SetForegroundAppAction
 } from '../newuiapplogic'
 import { FinishKeyRequestAction, SerializedFinishKeyRequestAction } from '../finishkeyrequest'
 import { ForceSyncAction, SerializedForceSyncAction } from '../forcesync'
@@ -48,6 +48,7 @@ export type SerializedAppLogicAction =
   SerializedSetAppUsageAction |
   SerializedReportNewAppAction |
   SerializedForgetNewAppAction |
+  SerializedReplacePeerAction |
   SerializedReportAppIconsAction |
   SerializedSetForegroundAppAction |
   SerializedFinishKeyRequestAction |
@@ -81,6 +82,8 @@ export const parseAppLogicAction = (serialized: SerializedAppLogicAction): AppLo
     return ReportAppIconsAction.parse(serialized)
   } else if (serialized.type === 'FORGET_NEW_APP') {
     return ForgetNewAppAction.parse(serialized)
+  } else if (serialized.type === 'REPLACE_PEER') {
+    return ReplacePeerAction.parse(serialized)
   } else if (serialized.type === 'SET_FOREGROUND_APP') {
     return SetForegroundAppAction.parse(serialized)
   } else if (serialized.type === 'ADD_INSTALLED_APPS') {

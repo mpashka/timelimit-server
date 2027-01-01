@@ -222,6 +222,8 @@
 
 * [SerializedRenameChildAction](./serializedparentaction-definitions-serializedrenamechildaction.md) – `https://timelimit.io/SerializedParentAction#/definitions/SerializedRenameChildAction`
 
+* [SerializedReplacePeerAction](./serializedapplogicaction-definitions-serializedreplacepeeraction.md) – `https://timelimit.io/SerializedAppLogicAction#/definitions/SerializedReplacePeerAction`
+
 * [SerializedReplyToKeyRequestAction](./serializedapplogicaction-definitions-serializedreplytokeyrequestaction.md) – `https://timelimit.io/SerializedAppLogicAction#/definitions/SerializedReplyToKeyRequestAction`
 
 * [SerializedReportAppIconsAction](./serializedapplogicaction-definitions-serializedreportappiconsaction.md) – `https://timelimit.io/SerializedAppLogicAction#/definitions/SerializedReportAppIconsAction`

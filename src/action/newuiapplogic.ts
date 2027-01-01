@@ -14,6 +14,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import { maxAllowanceDuration } from '../model/childrequest'
+import { messengerOfPeer } from '../model/messengerpeer'
 import { AppLogicAction } from './basetypes'
 import { assertPackageName } from './createchildrequest'
 import { InvalidActionParameterException } from './meta/exception'
@@ -172,6 +173,37 @@ export class ForgetNewAppAction extends AppLogicAction {
 export interface SerializedForgetNewAppAction {
   type: 'FORGET_NEW_APP'
   packageName: string
+}
+
+// @tag:messenger-peer
+export class ReplacePeerAction extends AppLogicAction {
+  readonly oldPackageName: string
+  readonly newPackageName: string
+
+  constructor ({ oldPackageName, newPackageName }: { oldPackageName: string, newPackageName: string }) {
+    super()
+
+    const actionType = 'ReplacePeerAction'
+
+    assertPackageName({ actionType, packageName: oldPackageName })
+    assertPackageName({ actionType, packageName: newPackageName })
+
+    const messenger = messengerOfPeer(oldPackageName)
+
+    if (messenger === null || messenger !== messengerOfPeer(newPackageName)) fail(actionType, 'both must be peers of the same messenger')
+    if (oldPackageName === newPackageName) fail(actionType, 'the peers must differ')
+
+    this.oldPackageName = oldPackageName
+    this.newPackageName = newPackageName
+  }
+
+  static parse = ({ oldPackageName, newPackageName }: SerializedReplacePeerAction) => new ReplacePeerAction({ oldPackageName, newPackageName })
+}
+
+export interface SerializedReplacePeerAction {
+  type: 'REPLACE_PEER'
+  oldPackageName: string
+  newPackageName: string
 }
 
 // @tag:device-state
