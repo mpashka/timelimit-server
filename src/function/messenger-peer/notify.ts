@@ -27,6 +27,15 @@ export interface NewPeer {
   title: string
 }
 
+export interface ReplacedPeer {
+  familyId: string
+  childId: string
+  oldPackageName: string
+  newPackageName: string
+  /** the parent decided about neither of them */
+  isNew: boolean
+}
+
 export interface NewPeersNotice {
   kind: 'new-peers'
   familyId: string
@@ -40,6 +49,8 @@ export interface NewPeersNotice {
 
 const quietMs = 60 * 1000
 const maxWaitMs = 10 * 60 * 1000
+const retryMs = 5 * 60 * 1000
+const maxFailures = 5
 const maxTitles = 5
 
 /**
@@ -48,7 +59,7 @@ const maxTitles = 5
  */
 // ponytail: kept in memory, a restart within that minute loses the notice, not the peers — they stay in newApps
 export class NewPeerNotices {
-  private readonly pending = new Map<string, { since: number, peers: Map<string, NewPeer>, timer: NodeJS.Timeout }>()
+  private readonly pending = new Map<string, { since: number, peers: Map<string, NewPeer>, failures: number, timer: NodeJS.Timeout }>()
   private readonly send: (notice: NewPeersNotice) => Promise<void>
 
   constructor (send: (notice: NewPeersNotice) => Promise<void>) {
@@ -59,28 +70,41 @@ export class NewPeerNotices {
     const key = peer.familyId + ':' + peer.childId
     const known = this.pending.get(key)
 
-    if (known) clearTimeout(known.timer)
-
     const since = known?.since ?? Date.now()
     const peers = known?.peers ?? new Map<string, NewPeer>()
     const wait = Math.max(0, Math.min(quietMs, since + maxWaitMs - Date.now()))
 
     peers.set(peer.packageName, peer)
 
-    this.pending.set(key, { since, peers, timer: setTimeout(() => { void this.flush(key) }, wait).unref() })
+    this.schedule(key, { since, peers, failures: known?.failures ?? 0 }, wait)
   }
 
-  /** the peer was replaced: under neither id is it a new one */
-  remove ({ familyId, childId, packageName }: { familyId: string, childId: string, packageName: string }) {
-    this.pending.get(familyId + ':' + childId)?.peers.delete(packageName)
+  /** the peer got another id: it waits under that one while the parent did not decide, otherwise it is not new */
+  replace ({ familyId, childId, oldPackageName, newPackageName, isNew }: ReplacedPeer) {
+    const peers = this.pending.get(familyId + ':' + childId)?.peers
+    const peer = peers?.get(newPackageName) ?? peers?.get(oldPackageName)
+
+    if (!peers || !peer) return
+
+    peers.delete(oldPackageName)
+    peers.delete(newPackageName)
+
+    if (isNew) peers.set(newPackageName, { ...peer, packageName: newPackageName })
+  }
+
+  private schedule (key: string, item: { since: number, peers: Map<string, NewPeer>, failures: number }, wait: number) {
+    clearTimeout(this.pending.get(key)?.timer)
+
+    this.pending.set(key, { ...item, timer: setTimeout(() => { void this.flush(key) }, wait).unref() })
   }
 
   private async flush (key: string) {
-    const peers = [...this.pending.get(key)?.peers.values() ?? []]
+    const item = this.pending.get(key)
+    const peers = [...item?.peers.values() ?? []]
 
     this.pending.delete(key)
 
-    if (peers.length === 0) return
+    if (!item || peers.length === 0) return
 
     const { familyId, childId, childName, deviceName } = peers[peers.length - 1]
 
@@ -92,16 +116,21 @@ export class NewPeerNotices {
       })
     } catch (ex) {
       console.warn('failure while notifying parents about new messenger peers', ex)
+
+      const failures = item.failures + 1
+
+      if (failures >= maxFailures) return
+
+      // others may have come while this was being sent
+      const later = this.pending.get(key)?.peers ?? new Map<string, NewPeer>()
+
+      this.schedule(key, { since: Date.now(), peers: new Map([...item.peers, ...later]), failures }, retryMs)
     }
   }
 }
 
 const sendNewPeersNotice = async (webhook: WebhookConfig, notice: NewPeersNotice) => {
-  if (!await canSendNewPeerNotice({ familyId: notice.familyId, childId: notice.childId })) {
-    console.warn('skipped webhook notice about new messenger peers: rate limit')
-
-    return
-  }
+  if (!await canSendNewPeerNotice({ familyId: notice.familyId, childId: notice.childId })) throw new Error('rate limit')
 
   await postToWebhook(webhook, notice)
 }

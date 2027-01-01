@@ -1,4 +1,5 @@
 // @tag:messenger-peer
+import { setImmediate } from 'node:timers'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
@@ -98,7 +99,10 @@ test('new peers that come one after another make one notice, a replaced one is n
     notices.add(peer(id))
     t.mock.timers.tick(50_000)
   }
-  notices.remove(peer(7))
+  const replaced = (from, to, isNew) => ({ familyId: 'fam001', childId: 'chi001', oldPackageName: '.peer.tg.' + from, newPackageName: '.peer.tg.' + to, isNew })
+
+  notices.replace(replaced(7, 70, false))
+  notices.replace(replaced(6, 60, true))
   assert.equal(sent.length, 0)
   t.mock.timers.tick(10_000)
   assert.deepEqual(sent, [{
@@ -112,4 +116,26 @@ test('new peers that come one after another make one notice, a replaced one is n
     t.mock.timers.tick(50_000)
   }
   assert.equal(sent.length, 2)
+})
+
+test('a notice that was not delivered is repeated with the peers that came since, but not forever', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] })
+  const counts = []
+  let isDown = true
+  const notices = new notify.NewPeerNotices(async ({ count }) => { counts.push(count); if (isDown) throw new Error('down') })
+  const peer = (id) => ({ familyId: 'fam001', childId: 'chi001', childName: 'Миша', deviceName: 'Y700', packageName: '.peer.tg.' + id, title: 'Чат ' + id })
+  const tick = async (ms) => { t.mock.timers.tick(ms); await new Promise((resolve) => setImmediate(resolve)) }
+
+  notices.add(peer(1))
+  await tick(60_000)
+  notices.add(peer(2))
+  isDown = false
+  await tick(60_000)
+  await tick(3_600_000)
+  assert.deepEqual(counts, [1, 2])
+
+  isDown = true
+  notices.add(peer(3))
+  for (let i = 0; i < 20; i++) await tick(300_000)
+  assert.deepEqual(counts, [1, 2, 1, 1, 1, 1, 1])
 })

@@ -163,7 +163,7 @@ export const applyActionsFromDevice = async ({ database, request, websocket, con
 
       transaction.enqueueAfterCommit(() => {
         cache.newPeers.forEach((peer) => notices.add(peer))
-        cache.replacedPeers.forEach((peer) => notices.remove(peer))
+        cache.replacedPeers.forEach((peer) => notices.replace(peer))
       })
     }
 

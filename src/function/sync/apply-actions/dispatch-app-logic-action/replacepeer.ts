@@ -102,7 +102,7 @@ export async function dispatchReplacePeer ({ deviceId, action, cache }: { device
     })
   }
 
-  cache.replacedPeers.push({ familyId, childId, packageName: oldPackageName }, { familyId, childId, packageName: newPackageName })
+  cache.replacedPeers.push({ familyId, childId, oldPackageName, newPackageName, isNew: !isNewDecided && ofOld.length === 0 })
   cache.invalidiateUserList = true
   cache.incrementTriggeredSyncLevel(2)
 }
